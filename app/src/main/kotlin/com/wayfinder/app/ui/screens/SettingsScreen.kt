@@ -20,6 +20,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
@@ -79,6 +80,7 @@ fun SettingsScreen(
     onHighContrastChange: (Boolean) -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenSearch: () -> Unit,
+    onOpenSyntaxGuide: () -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -213,6 +215,13 @@ fun SettingsScreen(
                         subtitle = "Browse by region, level, or rating",
                         icon = Icons.Filled.Search,
                         onClick = onOpenSearch
+                    )
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    SettingsActionRow(
+                        title = "Syntax Guide",
+                        subtitle = "Kotlin component syntax used in this app",
+                        icon = Icons.Filled.Code,
+                        onClick = onOpenSyntaxGuide
                     )
                 }
             }

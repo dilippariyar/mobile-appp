@@ -60,6 +60,7 @@ import com.wayfinder.app.ui.screens.NotificationsScreen
 import com.wayfinder.app.ui.screens.ScheduleScreen
 import com.wayfinder.app.ui.screens.SearchScreen
 import com.wayfinder.app.ui.screens.SettingsScreen
+import com.wayfinder.app.ui.screens.SyntaxGuideScreen
 import com.wayfinder.app.ui.screens.TrailDetailScreen
 import com.wayfinder.app.ui.theme.WayfinderTheme
 import kotlinx.coroutines.launch
@@ -136,6 +137,7 @@ fun WayfinderApp() {
                                 AppRoute.TrailDetail -> activeTrail.name
                                 AppRoute.Search -> "Search Trails"
                                 AppRoute.Notifications -> "Notifications"
+                                AppRoute.SyntaxGuide -> "Syntax Guide"
                             }
                         )
                     },
@@ -218,6 +220,13 @@ fun WayfinderApp() {
                                         onClick = {
                                             topMenuOpen = false
                                             showQuickNoteDialog = true
+                                        }
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text("Syntax Guide") },
+                                        onClick = {
+                                            topMenuOpen = false
+                                            navigateTo(AppRoute.SyntaxGuide)
                                         }
                                     )
                                 }
@@ -331,6 +340,7 @@ fun WayfinderApp() {
                         onHighContrastChange = { highContrast = it },
                         onOpenNotifications = { navigateTo(AppRoute.Notifications) },
                         onOpenSearch = { navigateTo(AppRoute.Search) },
+                        onOpenSyntaxGuide = { navigateTo(AppRoute.SyntaxGuide) },
                         onShowMessage = ::showMessage
                     )
 
@@ -356,6 +366,8 @@ fun WayfinderApp() {
                             navigateTo(AppRoute.TrailDetail)
                         }
                     )
+
+                    AppRoute.SyntaxGuide -> SyntaxGuideScreen()
 
                     AppRoute.Notifications -> NotificationsScreen(
                         notifications = notifications,

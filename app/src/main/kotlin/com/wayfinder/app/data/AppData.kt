@@ -8,7 +8,8 @@ enum class AppRoute {
     Settings,
     TrailDetail,
     Search,
-    Notifications
+    Notifications,
+    SyntaxGuide
 }
 
 enum class SceneStyle {
